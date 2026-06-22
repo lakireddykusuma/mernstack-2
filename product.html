@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            text-decoration:none;
+            background:#2563eb;
+            color:white;
+            padding:10px 20px;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+            margin-bottom:20px;
+        }
+
+        .product-card{
+            max-width:900px;
+            margin:auto;
+            background:white;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            overflow:hidden;
+            display:flex;
+            gap:30px;
+            padding:25px;
+        }
+
+        .image-section{
+            flex:1;
+            text-align:center;
+        }
+
+        .image-section img{
+            width:100%;
+            max-width:350px;
+            height:350px;
+            object-fit:contain;
+        }
+
+        .info-section{
+            flex:1;
+        }
+
+        .info-section h1{
+            color:#1e293b;
+            margin-bottom:15px;
+        }
+
+        .price{
+            font-size:24px;
+            color:#16a34a;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+
+        .description{
+            color:#555;
+            line-height:1.6;
+            margin-bottom:20px;
+        }
+
+        .details p{
+            margin:10px 0;
+            padding:10px;
+            background:#f8fafc;
+            border-radius:6px;
+        }
+
+        @media(max-width:768px){
+            .product-card{
+                flex-direction:column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="back-btn" onclick="history.back()">
+        ← Back
+    </button>
+
+    <div class="product-card">
+
+        <div class="image-section">
+            <img id="detail-image" src="" alt="">
+        </div>
+
+        <div class="info-section">
+
+            <h1 id="detail-title">
+                Loading Product...
+            </h1>
+
+            <p class="price" id="detail-price"></p>
+
+            <p class="description" id="detail-description"></p>
+
+            <div class="details">
+                <p id="detail-category"></p>
+                <p id="detail-brand"></p>
+                <p id="detail-rating"></p>
+                <p id="detail-stock"></p>
+                <p id="detail-discount"></p>
+            </div>
+
+        </div>
+
+    </div>
+
+<script>
+
+const urlParams = new URLSearchParams(window.location.search);
+const productId = urlParams.get("id");
+
+async function loadProduct(){
+
+    try{
+
+        const response = await fetch(
+            `https://dummyjson.com/products/${productId}`
+        );
+
+        const product = await response.json();
+
+        document.getElementById("detail-title").textContent =
+            product.title;
+
+        document.getElementById("detail-image").src =
+            product.thumbnail;
+
+        document.getElementById("detail-image").alt =
+            product.title;
+
+        document.getElementById("detail-price").textContent =
+            "$" + product.price;
+
+        document.getElementById("detail-description").textContent =
+            product.description;
+
+        document.getElementById("detail-category").textContent =
+            "Category: " + product.category;
+
+        document.getElementById("detail-brand").textContent =
+            "Brand: " + product.brand;
+
+        document.getElementById("detail-rating").textContent =
+            "Rating: " + product.rating;
+
+        document.getElementById("detail-stock").textContent =
+            "Stock: " + product.stock;
+
+        document.getElementById("detail-discount").textContent =
+            "Discount: " + product.discountPercentage + "%";
+
+    }
+    catch(error){
+        console.log(error);
+    }
+}
+
+loadProduct();
+
+</script>
+
+</body>
+</html>
+

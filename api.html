@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Store</title>
+    <link rel="stylesheet" href="api.css">
+    <script src="api.js" defer></script>
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h1 class="logo">Product Store</h1>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products"
+        >
+
+        <button onclick="searchProducts()">
+            Search
+        </button>
+    </div>
+
+    <a href="category.html" class="category-btn">
+        Categories
+    </a>
+
+</header>
+
+<div id="products" class="products-grid"></div>
+
+<template id="product-template">
+    <div class="product-card">
+        <img class="image" alt="Product Image">
+
+        <h2 class="title"></h2>
+
+        <h3 class="price"></h3>
+
+        <p class="description"></p>
+    </div>
+</template>
+
+</body>
+</html>
